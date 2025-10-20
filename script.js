@@ -41,10 +41,10 @@ function getComputerChoice(){
 //Step 3: Write the logic to get the human choice
 
 //Create a new function named getHumanChoice.
-function getHumanChoice(){
+function getHumanChoice(round){
 //Write the code so that getHumanChoice will return
 //one of the valid choices depending on what the user inputs.
-    let choice = parseInt(prompt("Enter number choice:\n0 = rock\n1 = paper\n2 = scissors"));
+    let choice = parseInt(prompt("Round = " + (round+1) + "\nEnter number choice:\n0 = rock\n1 = paper\n2 = scissors"));
     console.log("human choice = " + convertNumberToChoice(choice));
     return choice;
 }
@@ -79,35 +79,49 @@ function playGame(){
     // such as: “You lose! Paper beats Rock”.
     // Increment the humanScore or computerScore variable 
     // based on the round winner.
-        console.log("computer choice = " + convertNumberToChoice(computer));
-        console.log("human choice = " + convertNumberToChoice(human));
+        let message = "";
+        message += "computer choice = " + convertNumberToChoice(computer);
+        message += "\nhuman choice = " + convertNumberToChoice(human);
+        //console.log("computer choice = " + convertNumberToChoice(computer));
+        //console.log("human choice = " + convertNumberToChoice(human));
         if (human===computer){
-            console.log("tie round")
+            //console.log("tie round")
+            message += "\ntie round";
         } else if ((human===0&&computer===2)||
                     (human===1&&computer===0)||
                     (human===2&&computer===1)){
-            console.log("human wins round")
+            //console.log("human wins round")
+            message += "\nhuman wins round";
             humanScore += 1;
         } else {
-            console.log("computer wins round")
+            //console.log("computer wins round")
+            message += "\ncomputer wins round";
             computerScore += 1;
         }
+        alert(message);
     }
 
     //Play 5 rounds by calling playRound 5 times.
     for(let i = 0; i < 5; i++){
-        console.log("round: " + (i+1));
-        playRound(getHumanChoice(),getComputerChoice());
+        //console.log("round: " + (i+1));
+        playRound(getHumanChoice(i),getComputerChoice());
     }
-    console.log("computer score = " + computerScore);
-    console.log("human score = " + humanScore);
+    //console.log("computer score = " + computerScore);
+    //console.log("human score = " + humanScore);
+    let message = ""; 
+    message += "computer score = " + computerScore;
+    message += "\nhuman score = " + humanScore;
     if (humanScore===computerScore){
-        console.log("tie game")
+        //console.log("tie game")
+        message += "\ntie game";
     } else if (humanScore > computerScore){
-        console.log("human wins game")
+        //console.log("human wins game")
+        message += "\nhuman wins game";
     } else {
-        console.log("computer wins game")
+        //console.log("computer wins game")
+        message += "\ncomputer wins game";
     }
+    alert(message);
 }
 
 playGame()
