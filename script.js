@@ -3,7 +3,7 @@
 //Step 1: Setup the project structure
 
 //Check if JavaScript is linked correctly
-console.log("Hello World")
+console.log("Hello World");
 
 //Step 2: Write the logic to get the computer choice
 
@@ -73,55 +73,82 @@ function playGame(){
     // human and computer choices as arguments.
     // Make your function’s humanChoice parameter case-insensitive 
     // so that players can input “rock”, “ROCK”, “RocK”, or other variations.
-    function playRound(human,computer){
+    function playRound(event){
     // Write the code for your playRound function to console.log 
     // a string value representing the round winner, 
     // such as: “You lose! Paper beats Rock”.
     // Increment the humanScore or computerScore variable 
     // based on the round winner.
-        let message = "";
-        message += "computer choice = " + convertNumberToChoice(computer);
-        message += "\nhuman choice = " + convertNumberToChoice(human);
+    human = 1;
+    computer = getComputerChoice();
+    if (event.target.textContent=="rock") 
+        human = 0;
+    else if (event.target.textContent=="paper") 
+        human = 1;
+    else
+        human = 2;
+        result.innerHTML = "computer choice = " + convertNumberToChoice(computer);
+        result.innerHTML += "<br>human choice = " + event.target.textContent;
         //console.log("computer choice = " + convertNumberToChoice(computer));
         //console.log("human choice = " + convertNumberToChoice(human));
         if (human===computer){
             //console.log("tie round")
-            message += "\ntie round";
+            result.innerHTML += "<br>tie round";
         } else if ((human===0&&computer===2)||
                     (human===1&&computer===0)||
                     (human===2&&computer===1)){
             //console.log("human wins round")
-            message += "\nhuman wins round";
+            result.innerHTML += "<br>human wins round";
             humanScore += 1;
         } else {
             //console.log("computer wins round")
-            message += "\ncomputer wins round";
+            result.innerHTML += "<br>computer wins round";
             computerScore += 1;
         }
-        alert(message);
+        result.innerHTML += "<br>human score = " + humanScore;
+        result.innerHTML += "<br>computer score = " + computerScore;
+        if (humanScore>5||computerScore>5) endGame();
     }
 
-    //Play 5 rounds by calling playRound 5 times.
-    for(let i = 0; i < 5; i++){
-        //console.log("round: " + (i+1));
-        playRound(getHumanChoice(i),getComputerChoice());
+    function endGame(){
+        //remove event listener after game is over
+        rockBtn.removeEventListener("click",playRound);
+        paperBtn.removeEventListener("click",playRound);
+        scissorsBtn.removeEventListener("click",playRound);
+        if (humanScore > computerScore){
+            //console.log("human wins game")
+            result.innerHTML += "<br>human wins game";
+        } else {
+            //console.log("computer wins game")
+            result.innerHTML += "<br>computer wins game";
+        }
+        return;
     }
-    //console.log("computer score = " + computerScore);
-    //console.log("human score = " + humanScore);
-    let message = ""; 
-    message += "computer score = " + computerScore;
-    message += "\nhuman score = " + humanScore;
-    if (humanScore===computerScore){
-        //console.log("tie game")
-        message += "\ntie game";
-    } else if (humanScore > computerScore){
-        //console.log("human wins game")
-        message += "\nhuman wins game";
-    } else {
-        //console.log("computer wins game")
-        message += "\ncomputer wins game";
-    }
-    alert(message);
+
+    //create buttons for selection
+    const rockBtn = document.createElement("button");
+    const paperBtn = document.createElement("button");
+    const scissorsBtn = document.createElement("button");
+
+    //add text context for buttons
+    rockBtn.textContent = "rock";
+    paperBtn.textContent = "paper";
+    scissorsBtn.textContent = "scissors";
+
+    //add event listener to buttons
+    rockBtn.addEventListener("click",playRound);
+    paperBtn.addEventListener("click",playRound);
+    scissorsBtn.addEventListener("click",playRound);
+
+    //append button to DOM
+    const container = document.body;
+    container.appendChild(rockBtn);
+    container.appendChild(paperBtn);
+    container.appendChild(scissorsBtn);
+
+    //add div for displaying results
+    const result = document.createElement("div");
+    container.appendChild(result);
 }
 
-playGame()
+playGame();
